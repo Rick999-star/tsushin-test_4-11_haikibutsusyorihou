@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実力テスト 第2回 | 4-11_廃棄物処理法</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        /* 解答表示用のスタイル */
+        .answer-feedback {
+            display: none; /* 採点前は非表示 */
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background-color: #f3f4f6; /* bg-gray-100 */
+            border: 1px solid #e5e7eb; /* border-gray-200 */
+        }
+        .correct-answer-text {
+            font-weight: 700;
+            color: #1d4ed8; /* text-blue-700 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-6 max-w-3xl">
+        
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">実力テスト 第2回 (20問)</h1>
+            <p class="text-lg text-gray-700">4-11_廃棄物処理法</p>
+        </header>
+
+        <!-- スコア表示欄 -->
+        <div id="score-display" class="hidden text-2xl font-bold text-center mb-6 p-4 rounded-lg bg-white shadow-md"></div>
+
+        <main id="test-questions" class="space-y-6">
+            <!-- 問題はここに動的に挿入されます -->
+        </main>
+
+        <div class="mt-10 text-center">
+            <button 
+                id="grade-button"
+                onclick="gradeTest()"
+                class="bg-purple-600 text-white font-bold text-lg py-3 px-10 rounded-lg shadow-md hover:bg-purple-700 transition-colors duration-300">
+                採点する
+            </button>
+        </div>
+
+        <footer class="mt-12 text-center">
+            <a href="index.html" class="text-blue-600 hover:underline">&laquo; トップページに戻る</a>
+        </footer>
+
+    </div>
+
+    <script>
+        // 実力テスト 第2回データ (JSONから抽出)
+        const test2Questions = [
+            // 4択問題 (10問)
+            {
+                "questionNumber": 51,
+                "question": "（実力テスト第2回）次のうち、産業廃棄物に分類されるものはどれか。",
+                "answerOptions": [
+                    {"text": "建設工事（新築）に伴って生じた紙くず", "rationale": "建設業という特定の事業活動に伴って生じる紙くずは、産業廃棄物です。", "isCorrect": true},
+                    {"text": "事務所から出る通常の紙くず（コピー用紙など）", "rationale": "これは産業廃棄物ではなく、「事業系一般廃棄物」に分類されます。", "isCorrect": false},
+                    {"text": "建設工事に伴わない伐採木や草", "rationale": "これは「事業系一般廃棄物」に分類されます。建設工事に伴う木くずは産業廃棄物です。", "isCorrect": false},
+                    {"text": "家庭生活から生じたプラスチック製の容器", "rationale": "家庭から生じたものは「一般廃棄物」です。", "isCorrect": false}
+                ],
+                "hint": "同じ「紙くず」や「木くず」でも、どの事業活動から出たかで分類が変わります。"
+            },
+            {
+                "questionNumber": 52,
+                "question": "（実力テスト第2回）次のうち、特別管理産業廃棄物に該当する可能性が最も高いものはどれか。",
+                "answerOptions": [
+                    {"text": "強酸性の廃液（廃酸）", "rationale": "廃酸（産業廃棄物）のうち、著しい腐食性を有する強酸は「特別管理」の対象となります。", "isCorrect": true},
+                    {"text": "建設工事で生じたコンクリート破片（がれき類）", "rationale": "がれき類は、有害物質が付着していない限り、通常の産業廃棄物です。", "isCorrect": false},
+                    {"text": "建設工事で生じた木くず", "rationale": "木くずは、PCBなどで汚染されていない限り、通常の産業廃棄物です。", "isCorrect": false},
+                    {"text": "建設発生土", "rationale": "建設発生土は、原則として廃棄物ではありません。", "isCorrect": false}
+                ],
+                "hint": "「特別管理」とは、爆発性、毒性、感染性など、特に危険性が高いものです。"
+            },
+            {
+                "questionNumber": 53,
+                "question": "（実力テスト第2回）排出事業者責任に関する記述として、誤っているものはどれか。",
+                "answerOptions": [
+                    {"text": "下請業者が排出した廃棄物であっても、下請業者が自らマニフェストを交付し、処理業者と契約する。", "rationale": "建設工事の排出事業者は元請業者です。したがって、マニフェストの交付や契約は元請業者の責任で行う必要があります。", "isCorrect": true},
+                    {"text": "事業者は、その事業活動に伴って生じた廃棄物を自らの責任において適正に処理しなければならない。", "rationale": "これは排出事業者責任の大原則です。", "isCorrect": false},
+                    {"text": "建設工事から生じる産業廃棄物については、元請業者が排出事業者となる。", "rationale": "法律で、建設工事の排出事業者は元請業者と定められています。", "isCorrect": false},
+                    {"text": "排出事業者は、許可を持つ専門業者に委託して処理することができる。", "rationale": "自ら処理できない場合は、許可業者に委託することが認められています。", "isCorrect": false}
+                ],
+                "hint": "建設工事において、法的な「排出事業者」は誰かを考えてください。"
+            },
+            {
+                "questionNumber": 54,
+                "question": "（実力テスト第2回）産業廃棄物の委託契約に関する記述として、正しいものはどれか。",
+                "answerOptions": [
+                    {"text": "契約書は、契約終了日から5年間保存しなければならない。", "rationale": "マニフェストと同様に、契約書も5年間の保存義務があります。", "isCorrect": true},
+                    {"text": "収集運搬業者と処分業者が異なる場合、排出事業者はどちらか一方とのみ契約すればよい。", "rationale": "原則として、運搬と処分は別契約（二者契約）が必要です。", "isCorrect": false},
+                    {"text": "委託契約は、マニフェストを交付すれば省略することができる。", "rationale": "委託契約（基本合意）とマニフェスト（日々の管理）は別物であり、両方とも必要です。", "isCorrect": false},
+                    {"text": "口頭での契約も、当事者の合意があれば法的に有効である。", "rationale": "廃棄物処理法では、書面による契約締結が義務付けられています。", "isCorrect": false}
+                ],
+                "hint": "処理を委託する際の「ルール」に関する問題です。保存期間や契約形態が問われています。"
+            },
+            {
+                "questionNumber": 55,
+                "question": "（実力テスト第2回）マニフェスト（管理票）の交付に関する記述として、誤っているものはどれか。",
+                "answerOptions": [
+                    {"text": "収集運搬業者が、排出事業者に代わって交付（発行）する。", "rationale": "マニフェストを交付（発行）する義務と責任は、排出事業者にあります。", "isCorrect": true},
+                    {"text": "産業廃棄物の引き渡しと同時に交付する。", "rationale": "廃棄物と管理票は同時に動かすのが原則です。", "isCorrect": false},
+                    {"text": "産業廃棄物の種類ごとに交付する。", "rationale": "廃棄物の種類が異なれば、マニフェストも分ける必要があります。", "isCorrect": false},
+                    {"text": "運搬先が2つ以上ある場合、運搬先ごとに交付する。", "rationale": "行き先が異なれば、管理票も分ける必要があります。", "isCorrect": false}
+                ],
+                "hint": "マニフェストを発行する「主体」は誰かを考えてください。"
+            },
+            {
+                "questionNumber": 56,
+                "question": "（実力テスト第2回）紙マニフェストの運用において、排出事業者が処理業者から返送されたB2票（運搬完了）およびD票（処分完了）の写しを保存する期間はどれか。",
+                "answerOptions": [
+                    {"text": "その写しの送付を受けた日から5年間", "rationale": "マニフェストの控えは、A票（交付日）もB～E票（返送日）も、それぞれの日から5年間の保存義務があります。", "isCorrect": true},
+                    {"text": "その写しの送付を受けた日から1年間", "rationale": "保存期間は1年ではありません。", "isCorrect": false},
+                    {"text": "交付した日（A票の日付）から5年間", "rationale": "A票は「交付した日」から5年ですが、B～E票は「送付を受けた日」から5年間保存します。", "isCorrect": false},
+                    {"text": "最終処分完了（E票）の送付を受けた日から、まとめて5年間", "rationale": "各伝票を「送付を受けた日」から個別にカウントします。", "isCorrect": false}
+                ],
+                "hint": "マニフェストの保存期間は5年ですが、いつから「起算」するかが問われています。"
+            },
+            {
+                "questionNumber": 57,
+                "question": "（実力テスト第2回）電子マニフェスト（JWNET）のメリットに関する記述として、誤っているものはどれか。",
+                "answerOptions": [
+                    {"text": "電子マニフェストを使用すれば、委託契約書の締結が不要になる。", "rationale": "電子マニフェストはあくまで「マニフェスト」の仕組みであり、処理を委託するための「契約」は別途必要です。", "isCorrect": true},
+                    {"text": "事務処理が効率化される。", "rationale": "紙の交付、回収、仕分け、ファイリングといった作業が不要になります。", "isCorrect": false},
+                    {"text": "処理の状況をリアルタイムで把握できる。", "rationale": "業者が処理完了報告をシステムに入力すると、排出事業者も即座に確認できます。", "isCorrect": false},
+                    {"text": "紙マニフェストの紛失リスクが低減される。", "rationale": "データで管理されるため、紙の伝票のように紛失する物理的なリスクがありません。", "isCorrect": false}
+                ],
+                "hint": "電子マニフェストは、あくまで「マニフェスト（管理票）」の代わりです。"
+            },
+            {
+                "questionNumber": 58,
+                "question": "（実力テスト第2回）電子マニフェストの使用が義務付けられる事業者の条件（前々年度の排出量）として、正しいものはどれか。",
+                "answerOptions": [
+                    {"text": "特別管理産業廃棄物（PCB除く）の発生量が50トン以上", "rationale": "義務化の対象は「特別管理産業廃棄物」であり、基準量は「50トン」です。", "isCorrect": true},
+                    {"text": "すべての産業廃棄物の発生量が50トン以上", "rationale": "対象は「すべて」ではなく、「特別管理」産業廃棄物です。", "isCorrect": false},
+                    {"text": "特別管理産業廃棄物（PCB除く）の発生量が100トン以上", "rationale": "基準量は「50トン」です。", "isCorrect": false},
+                    {"text": "すべての産業廃棄物の発生量が1000トン以上", "rationale": "これは別の報告制度（多量排出事業者）の基準であり、電子マニフェスト義務化の基準ではありません。", "isCorrect": false}
+                ],
+                "hint": "「何の廃棄物」が「何トン」以上か、正確に覚えておく必要があります。"
+            },
+            {
+                "questionNumber": 59,
+                "question": "（実力テスト第2回）廃棄物処理法の罰則に関する記述として、誤っているものはどれか。",
+                "answerOptions": [
+                    {"text": "マニフェストを5年間保存しなかった場合、罰則はなく行政指導のみである。", "rationale": "マニフェストの不保管（保存義務違反）は、「1年以下の懲役又は100万円以下の罰金」という罰則が定められています。", "isCorrect": true},
+                    {"text": "不法投棄（野焼き含む）は、5年以下の懲役若しくは1,000万円以下の罰金（又は併科）の対象となる。", "rationale": "これは個人に対する不法投棄の重い罰則です。", "isCorrect": false},
+                    {"text": "無許可の業者に処理を委託した場合も、不法投棄とほぼ同等の重い罰則の対象となる。", "rationale": "無許可委託は「5年以下の懲役若しくは1,000万円以下の罰金」であり、不法投棄と同等です。", "isCorrect": false},
+                    {"text": "違反行為者本人だけでなく、法人にも重い罰金が科せられる（両罰規定）。", "rationale": "例：不法投棄の場合、法人には最大3億円の罰金が科せられます。", "isCorrect": false}
+                ],
+                "hint": "マニフェストの義務違反は、単なる指導で済まされるでしょうか。"
+            },
+            {
+                "questionNumber": 60,
+                "question": "（実力テスト第2回）無許可営業（許可なく収集運搬や処分を業として行う）の罰則（個人）はどれか。",
+                "answerOptions": [
+                    {"text": "5年以下の懲役若しくは1,000万円以下の罰金（又は併科）", "rationale": "無許可営業は、不法投棄と並ぶ最も重い違反行為の一つです。", "isCorrect": true},
+                    {"text": "1年以下の懲役又は100万円以下の罰金", "rationale": "これはマニフェスト関連の違反に対する罰則です。", "isCorrect": false},
+                    {"text": "3億円以下の罰金", "rationale": "これは法人に対する罰則です。個人には懲役刑もあり得ます。", "isCorrect": false},
+                    {"text": "営業停止命令のみ", "rationale": "無許可営業はそもそも営業許可がないため、懲役や罰金といった刑事罰の対象です。", "isCorrect": false}
+                ],
+                "hint": "不法投棄と同じレベルの、最も重い罰則が適用されます。"
+            },
+            // 記入式問題 (10問)
+            {
+                "questionNumber": 61,
+                "question": "（実力テスト第2回）【穴埋め】建設工事（除去）に伴って生じた「繊維くず」は [ ] に分類される。",
+                "answerOptions": [{"text": "産業廃棄物", "rationale": "建設工事に伴う繊維くずは、産業廃棄物として指定されています。", "isCorrect": true}],
+                "hint": "演習問題（Page 1）の正解となった選択肢です。"
+            },
+            {
+                "questionNumber": 62,
+                "question": "（実力テスト第2回）【穴埋め】強酸や強アルカリなどの廃液は、[ ] に分類される。",
+                "answerOptions": [{"text": "特別管理産業廃棄物", "rationale": "廃酸・廃アルカリ（産業廃棄物）のうち、著しい危険性（腐食性）を持つものは「特別管理」の対象です。", "isCorrect": true}],
+                "hint": "廃酸・廃アルカリの中でも、特に危険性が高いものの分類です。"
+            },
+            {
+                "questionNumber": 63,
+                "question": "（実力テスト第2回）【穴埋め】元請業者が自ら廃棄物を運搬（自社運搬）する場合、収集運搬業の許可は [ ]。",
+                "answerOptions": [{"text": "必要ない", "rationale": "他人の廃棄物を運搬する「業」ではないため、許可は不要です。", "isCorrect": true}],
+                "hint": "「自社」の廃棄物を「自社」で運ぶ場合のルールです。"
+            },
+            {
+                "questionNumber": 64,
+                "question": "（実力テスト第2回）【穴埋め】処理を委託する際は、書面による [ ] と、マニフェストの交付が必要である。",
+                "answerOptions": [{"text": "委託契約", "rationale": "まず「契約」を結び、その契約に基づいて日々の「マニフェスト」を交付します。", "isCorrect": true}],
+                "hint": "マニフェストとは別に、処理の「依頼」そのもののために必要な書類です。"
+            },
+            {
+                "questionNumber": 65,
+                "question": "（実力テスト第2回）【穴埋め】紙マニフェストは、A票からE票までの [ ] 枚複写となっている。",
+                "answerOptions": [{"text": "7", "rationale": "A, B1, B2, C1, C2, D, E の7枚複写で、関係者がそれぞれ控えを保管します。", "isCorrect": true}],
+                "hint": "排出事業者、運搬業者、処分業者がそれぞれ控えを持ち、さらに返送用が必要になります。"
+            },
+            {
+                "questionNumber": 66,
+                "question": "（実力テスト第2回）【穴埋め】運搬完了（B2票）と中間処理完了（D票）の控えは、交付日から [ ] 日以内に返送されなければならない。",
+                "answerOptions": [{"text": "90", "rationale": "運搬と中間処理の完了確認は90日以内です。", "isCorrect": true}],
+                "hint": "最終処分（180日）よりは短い期限が設定されています。"
+            },
+            {
+                "questionNumber": 67,
+                "question": "（実力テスト第2回）【穴埋め】最終処分完了（E票）の控えは、交付日から [ ] 日以内に返送されなければならない。",
+                "answerOptions": [{"text": "180", "rationale": "最終処分の完了確認は180日以内です。", "isCorrect": true}],
+                "hint": "運搬・中間処理（90日）よりも長い期限が設定されています。"
+            },
+            {
+                "questionNumber": 68,
+                "question": "（実力テスト第2回）【穴埋め】マニフェストが期限内に返送されない場合、排出事業者は都道府県に [ ] を提出しなければならない。",
+                "answerOptions": [{"text": "措置内容報告書", "rationale": "状況を確認し、講じた「措置の内容」を行政に「報告」する書類です。", "isCorrect": true}],
+                "hint": "異常事態が発生した際に、行政に報告するための書類です。"
+            },
+            {
+                "questionNumber": 69,
+                "question": "（実力テスト第2回）【穴埋め】事業場の外で廃棄物を保管する場合、保管した日から [ ] 日以内に都道府県知事に届け出る必要がある。",
+                "answerOptions": [{"text": "14", "rationale": "演習問題（Page 3）の解説の通り、事業場外保管は14日以内の届出が必要です。", "isCorrect": true}],
+                "hint": "演習問題（Page 3）でも問われた、比較的短い届出期限です。"
+            },
+            {
+                "questionNumber": 70,
+                "question": "（実力テスト第2回）【穴埋め】不法投棄や無許可営業を行った法人への罰則は、最大 [ ] 円以下の罰金である。",
+                "answerOptions": [{"text": "3億", "rationale": "最も重い違反に対する法人への罰則（両罰規定）は、最大3億円です。", "isCorrect": true}],
+                "hint": "個人（1,000万）よりもはるかに重い、法人に対する罰金額です。"
+            }
+        ];
+
+        // 問題をHTMLにレンダリング
+        const questionsContainer = document.getElementById('test-questions');
+        test2Questions.forEach((q, index) => {
+            const qIndex = index + 1;
+            const isFillInBlank = q.question.includes("【穴埋め】");
+            
+            let contentHtml = '';
+            
+            if (isFillInBlank) {
+                // 記入式問題
+                const questionText = q.question.replace("[ ]", 
+                    `<input type="text" id="q-${qIndex}-input" name="q-${qIndex}" class="w-48 p-1 border border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500">`
+                );
+                
+                contentHtml = `
+                    <div class="space-y-2 mb-4">
+                        ${questionText}
+                    </div>
+                `;
+            } else {
+                // 4択問題
+                const optionsHtml = q.answerOptions.map((opt, optIndex) => `
+                    <label class="block p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                        <input type="radio" name="q-${qIndex}" value="${opt.text}" class="mr-3 text-blue-600 focus:ring-blue-500">
+                        ${String.fromCharCode(9312 + optIndex)} ${opt.text}
+                    </label>
+                `).join('');
+                
+                contentHtml = `<div class="space-y-3 mb-4">${optionsHtml}</div>`;
+            }
+
+            // 問題全体のHTML
+            const questionHtml = `
+                <div id="q-container-${qIndex}" class="bg-white p-6 rounded-lg shadow-md border-2 border-transparent transition-colors">
+                    <h2 class="text-lg font-bold mb-4">
+                        <span class="bg-purple-600 text-white rounded-full px-3 py-1 mr-2 text-sm">${q.questionNumber}</span>
+                        ${isFillInBlank ? '' : q.question}
+                    </h2>
+                    
+                    ${contentHtml}
+                    
+                    <!-- 解答表示欄 -->
+                    <div id="q-answer-${qIndex}" class="answer-feedback">
+                        正解: <span class="correct-answer-text"></span>
+                    </div>
+                </div>
+            `;
+            questionsContainer.innerHTML += questionHtml;
+
+            // 記入式問題の場合、inputの親要素（h2）に問題文を再挿入
+            if (isFillInBlank) {
+                 document.querySelector(`#q-container-${qIndex} h2`).innerHTML += q.question.split(" [ ]")[0] + " [ ] " + q.question.split(" [ ]")[1];
+            }
+        });
+
+
+        // 採点機能
+        function gradeTest() {
+            let score = 0;
+            const totalQuestions = test2Questions.length;
+            
+            test2Questions.forEach((q, index) => {
+                const qIndex = index + 1;
+                const container = document.getElementById(`q-container-${qIndex}`);
+                const answerFeedback = document.getElementById(`q-answer-${qIndex}`);
+                let isCorrect = false;
+                
+                // 正解のテキスト（またはキーワード）を取得
+                const correctAnswerText = q.answerOptions.find(opt => opt.isCorrect).text;
+                
+                const isFillInBlank = q.question.includes("【穴埋め】");
+
+                if (isFillInBlank) {
+                    // 記入式問題の採点
+                    const userInput = document.getElementById(`q-${qIndex}-input`).value.trim();
+                    if (userInput && correctAnswerText && userInput.includes(correctAnswerText)) {
+                        isCorrect = true;
+                    }
+                    // 解答欄にキーワードを表示
+                    answerFeedback.querySelector('.correct-answer-text').textContent = correctAnswerText;
+
+                } else {
+                    // 4択問題の採点
+                    const selectedRadio = document.querySelector(`input[name="q-${qIndex}"]:checked`);
+                    if (selectedRadio && selectedRadio.value === correctAnswerText) {
+                        isCorrect = true;
+                    }
+                    // 解答欄に正解の選択肢を表示
+                    answerFeedback.querySelector('.correct-answer-text').textContent = correctAnswerText;
+                }
+
+                // スタイリングとスコア加算
+                container.classList.remove('border-transparent', 'border-green-500', 'border-red-500');
+                if (isCorrect) {
+                    score++;
+                    container.classList.add('border-green-500');
+                } else {
+                    container.classList.add('border-red-500');
+                }
+                
+                // 解答を表示
+                answerFeedback.style.display = 'block';
+            });
+
+            // 合計スコアを表示
+            const scoreDisplay = document.getElementById('score-display');
+            scoreDisplay.textContent = `あなたのスコア: ${score} / ${totalQuestions} 点`;
+            scoreDisplay.classList.remove('hidden');
+            
+            // スコア表示欄までスクロール
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // 採点ボタンを無効化（二重採点防止）
+            document.getElementById('grade-button').disabled = true;
+            document.getElementById('grade-button').textContent = '採点済み';
+            document.getElementById('grade-button').classList.add('bg-gray-400', 'hover:bg-gray-400');
+        }
+    </script>
+
+</body>
+</html>

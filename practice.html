@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>練習問題 | 4-11_廃棄物処理法</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        /* 解答・解説をデフォルトで非表示 */
+        .details-content {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-6 max-w-3xl">
+        
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">練習問題 (30問)</h1>
+            <p class="text-lg text-gray-700">4-11_廃棄物処理法</p>
+        </header>
+
+        <main id="practice-questions" class="space-y-6">
+            <!-- 問題はここに動的に挿入されます -->
+        </main>
+
+        <footer class="mt-12 text-center">
+            <a href="index.html" class="text-blue-600 hover:underline">&laquo; トップページに戻る</a>
+        </footer>
+
+    </div>
+
+    <script>
+        // 練習問題データ (JSONから抽出)
+        const practiceQuestions = [
+            {
+                "questionNumber": 1,
+                "question": "（練習問題）廃棄物の処理及び清掃に関する法律（廃棄物処理法）における「一般廃棄物」の正しい定義はどれか。",
+                "answerOptions": [
+                    {"text": "産業廃棄物以外の廃棄物", "rationale": "法律上、廃棄物はまず「産業廃棄物」とそれ以外の「一般廃棄物」に大別されます。", "isCorrect": true},
+                    {"text": "事業活動から生じたすべての廃棄物", "rationale": "事業活動から生じた廃棄物の中には、法律で定められた20種類の「産業廃棄物」が含まれます。", "isCorrect": false},
+                    {"text": "家庭生活から生じた廃棄物のみ", "rationale": "家庭から出る廃棄物は一般廃棄物ですが、事業活動から出ても産業廃棄物に分類されないもの（事業系一般廃棄物）も含まれます。", "isCorrect": false},
+                    {"text": "爆発性、毒性、感染性のある廃棄物", "rationale": "これは「特別管理廃棄物」の説明であり、一般廃棄物と産業廃棄物の両方に存在します。", "isCorrect": false}
+                ],
+                "hint": "廃棄物処理法では、まず大きな分類がされています。"
+            },
+            {
+                "questionNumber": 2,
+                "question": "（練習問題）建設工事（新築）に伴って生じた「木くず」は、法的に何に分類されるか。",
+                "answerOptions": [
+                    {"text": "産業廃棄物", "rationale": "建設業など特定の事業活動に伴って生じる木くずは、産業廃棄物として指定されています。", "isCorrect": true},
+                    {"text": "一般廃棄物", "rationale": "建設工事に伴わない伐採木などは一般廃棄物になることがありますが、建設工事（新築、改築、除去）に伴うものは産業廃棄物です。", "isCorrect": false},
+                    {"text": "特別管理産業廃棄物", "rationale": "木くず自体は特別管理産業廃棄物ではありませんが、PCBなどに汚染されている場合は該当します。", "isCorrect": false},
+                    {"text": "建設発生土", "rationale": "建設発生土は土砂であり、木くずとは異なり、原則として廃棄物には該当しません。", "isCorrect": false}
+                ],
+                "hint": "事業活動の種類によって、同じ「木くず」でも分類が変わる場合があります。"
+            },
+            {
+                "questionNumber": 3,
+                "question": "（練習問題）工作物の除去に伴って生じた「コンクリート破片」は、法的に何に分類されるか。",
+                "answerOptions": [
+                    {"text": "産業廃棄物（がれき類）", "rationale": "コンクリート破片やアスファルト破片などは「がれき類」として産業廃棄物に分類されます。", "isCorrect": true},
+                    {"text": "一般廃棄物", "rationale": "コンクリート破片は事業活動（建設工事）によって生じるため、一般廃棄物にはなりません。", "isCorrect": false},
+                    {"text": "特別管理一般廃棄物", "rationale": "特別管理一般廃棄物は、爆発性や感染性などを持つ「一般廃棄物」を指します。", "isCorrect": false},
+                    {"text": "建設発生土", "rationale": "建設発生土は土砂であり、コンクリート破片は含まれません。", "isCorrect": false}
+                ],
+                "hint": "建設工事で発生する代表的な廃棄物の一つです。"
+            },
+            {
+                "questionNumber": 4,
+                "question": "（練習問題）建設工事に伴って生じる「建設発生土」に関する記述として、正しいものはどれか。",
+                "answerOptions": [
+                    {"text": "再生資源として使用できるため、通常、廃棄物処理法上の産業廃棄物には該当しない。", "rationale": "建設発生土は再生資源としての利用が優先されるため、廃棄物処理法の対象外とされています。", "isCorrect": true},
+                    {"text": "「汚泥」として産業廃棄物に分類される。", "rationale": "汚泥は排水処理などで生じる泥状のものであり、建設発生土とは異なります。", "isCorrect": false},
+                    {"text": "「鉱さい」として産業廃棄物に分類される。", "rationale": "鉱さいは製鉄所などで生じるスラグなどを指し、建設発生土とは異なります。", "isCorrect": false},
+                    {"text": "「事業系一般廃棄物」として市町村が処理する。", "rationale": "建設発生土は廃棄物ではないため、一般廃棄物にも該当しません。", "isCorrect": false}
+                ],
+                "hint": "資料の「注意点」として記載されている項目です。"
+            },
+            {
+                "questionNumber": 5,
+                "question": "（練習問題）爆発性、毒性、感染性などがあり、人の健康や生活環境に被害を及ぼす恐れがある産業廃棄物を何と呼ぶか。",
+                "answerOptions": [
+                    {"text": "特別管理産業廃棄物", "rationale": "産業廃棄物のうち、特に厳重な管理が必要なものを「特別管理産業廃棄物」と呼びます。", "isCorrect": true},
+                    {"text": "特別管理一般廃棄物", "rationale": "これは「一般廃棄物」のうち、特に厳重な管理が必要なものを指します。", "isCorrect": false},
+                    {"text": "特定有害産業廃棄物", "rationale": "法律上の正式な用語ではありません。「特別管理産業廃棄物」が正しい用語です。", "isCorrect": false},
+                    {"text": "事業系一般廃棄物", "rationale": "これは産業廃棄物に該当しない事業系の廃棄物を指し、危険性とは直接関係ありません。", "isCorrect": false}
+                ],
+                "hint": "通常の産業廃棄物よりも、さらに厳しい管理が求められるものです。"
+            },
+            {
+                "questionNumber": 6,
+                "question": "（練習問題）建設工事から生じる産業廃棄物の「排出事業者」として、法的な責任を負うのは誰か。",
+                "answerOptions": [
+                    {"text": "工事を発注者から直接請け負った元請業者", "rationale": "法律上、建設工事の排出事業者は元請業者と定められており、その責任を下請けに丸投げすることはできません。", "isCorrect": true},
+                    {"text": "工事の発注者（施主）", "rationale": "発注者は工事の注文者であり、廃棄物処理法上の排出事業者ではありません。", "isCorrect": false},
+                    {"text": "実際に廃棄物を発生させた下請業者", "rationale": "下請業者が作業で廃棄物を発生させた場合でも、法律上の排出事業者責任は元請業者が負います。", "isCorrect": false},
+                    {"text": "廃棄物を運搬する収集運搬業者", "rationale": "運搬業者は排出事業者から処理を委託された側であり、排出事業者ではありません。", "isCorrect": false}
+                ],
+                "hint": "建設工事の特性上、誰が責任を負うかが明確に定められています。"
+            },
+            {
+                "questionNumber": 7,
+                "question": "（練習問題）産業廃棄物の収集運搬と処分を他社に委託する際の契約方法として、原則的に正しいものはどれか。",
+                "answerOptions": [
+                    {"text": "収集運搬業者と処分業者のそれぞれと、書面で二者契約を結ぶ。", "rationale": "委託基準では、運搬と処分は別々の行為であり、それぞれ許可を持つ業者と個別に契約するのが原則です。", "isCorrect": true},
+                    {"text": "口頭での合意があれば、書面契約は不要である。", "rationale": "廃棄物処理法では、書面による委託契約の締結が義務付けられています。", "isCorrect": false},
+                    {"text": "元請業者が収集運搬業者とのみ契約し、処分は運搬業者に任せる。", "rationale": "これは「丸投げ」にあたり、排出事業者が処分業者と直接契約していないため違法です。", "isCorrect": false},
+                    {"text": "発注者がすべての処理業者と契約を結ぶ。", "rationale": "排出事業者は元請業者であるため、元請業者が契約を結ぶ必要があります。", "isCorrect": false}
+                ],
+                "hint": "処理の各段階（運搬、処分）でそれぞれ許可が必要です。"
+            },
+            {
+                "questionNumber": 8,
+                "question": "（練習問題）排出事業者が、委託契約書やマニフェスト（管理票）の写しを保存しなければならない期間として、正しいものはどれか。",
+                "answerOptions": [
+                    {"text": "5年間", "rationale": "契約書は契約終了日から、マニフェスト（A票、B2票、D票、E票など）は交付日や送付を受けた日から5年間の保存が義務付けられています。", "isCorrect": true},
+                    {"text": "1年間", "rationale": "1年では短すぎます。廃棄物処理法では、より長期間の保存が義務付けられています。", "isCorrect": false},
+                    {"text": "3年間", "rationale": "3年間では不十分です。適正処理の証拠として、5年間の保存が必要です。", "isCorrect": false},
+                    {"text": "10年間", "rationale": "10年間は長すぎます。法律で定められた保存期間は5年間です。", "isCorrect": false}
+                ],
+                "hint": "処理が適正に行われたことを証明するための重要な書類です。"
+            },
+            {
+                "questionNumber": 9,
+                "question": "（練習問題）マニフェスト（産業廃棄物管理票）制度の主な目的は何か。",
+                "answerOptions": [
+                    {"text": "排出事業者が処理の過程を把握し、適正な処理を確保するため。", "rationale": "マニフェストは、廃棄物がどこでどのように処理されたかを排出事業者自らが追跡・確認するための仕組みです。", "isCorrect": true},
+                    {"text": "処理業者間の料金請求を円滑にするため。", "rationale": "料金請求は契約に基づいて行われ、マニフェストの主目的ではありません。", "isCorrect": false},
+                    {"text": "廃棄物の総量を国がリアルタイムで把握するため。", "rationale": "廃棄物量の把握は目的の一つですが、主目的は排出事業者による「適正処理の確保」です。", "isCorrect": false},
+                    {"text": "不法投棄の罰則を決定するため。", "rationale": "マニフェストの不交付自体が罰則対象ですが、制度の目的は罰することではなく、適正処理を確保することです。", "isCorrect": false}
+                ],
+                "hint": "誰が、何のためにこの伝票（管理票）を使うのかを考えてみましょう。"
+            },
+            {
+                "questionNumber": 10,
+                "question": "（練習問題）マニフェスト（管理票）を交付するタイミングとして、正しいものはどれか。",
+                "answerOptions": [
+                    {"text": "産業廃棄物の引き渡しと同時に、収集運搬業者に対して交付する。", "rationale": "廃棄物の移動と同時に管理票も移動させ、処理の流れを正確に追跡できるようにします。", "isCorrect": true},
+                    {"text": "廃棄物が発生した時点で、排出事業者が作成し保管する。", "rationale": "作成するだけでなく、「引き渡しと同時」に「交付」する（渡す）必要があります。", "isCorrect": false},
+                    {"text": "最終処分が完了したことを確認してから、まとめて交付する。", "rationale": "処理の「開始時」に交付しなければ、処理の過程を追跡できません。", "isCorrect": false},
+                    {"text": "収集運搬業者から請求があってから交付する。", "rationale": "マニフェストの交付は、請求の有無にかかわらず「排出事業者」の義務です。", "isCorrect": false}
+                ],
+                "hint": "廃棄物と管理票は、処理の過程で常に一緒に移動するイメージです。"
+            },
+            {
+                "questionNumber": 11,
+                "question": "（練習問題）マニフェストの交付方法に関する記述として、誤っているものはどれか。",
+                "answerOptions": [
+                    {"text": "廃棄物の種類にかかわらず、1台のトラック分を1枚のマニフェストで交付できる。", "rationale": "マニフェストは「産業廃棄物の種類ごと」に交付する必要があり、複数の種類を1枚でまとめることはできません。", "isCorrect": true},
+                    {"text": "産業廃棄物の種類ごとに交付しなければならない。", "rationale": "異なる種類の廃棄物には、異なるマニフェストが必要です。", "isCorrect": false},
+                    {"text": "運搬先が2つ以上ある場合、運搬先ごとに交付しなければならない。", "rationale": "マニフェストは処理の行き先を管理するため、運搬先が異なれば別々のマニフェストが必要です。", "isCorrect": false},
+                    {"text": "排出事業者が収集運搬業者に交付する。", "rationale": "マニフェストの流れは、排出事業者から始まります。", "isCorrect": false}
+                ],
+                "hint": "マニフェストは、廃棄物の「種類」と「行き先」を明確にするためのものです。"
+            },
+            {
+                "questionNumber": 12,
+                "question": "（練習問題）紙マニフェストの運用において、収集運搬業者からの控え（B2票）と処分業者からの中間処理完了の控え（D票）は、交付日から何日以内に排出事業者に返送されなければならないか。",
+                "answerOptions": [
+                    {"text": "90日以内", "rationale": "運搬（B2票）および中間処理（D票）の完了報告は、90日以内と定められています。", "isCorrect": true},
+                    {"text": "14日以内", "rationale": "14日以内は、事業場外保管の届出期限です。", "isCorrect": false},
+                    {"text": "30日以内", "rationale": "30日は、演習問題（Page 3）の誤った選択肢として登場しました。", "isCorrect": false},
+                    {"text": "180日以内", "rationale": "180日以内は、最終処分完了（E票）の返送期限です。", "isCorrect": false}
+                ],
+                "hint": "マニフェストの返送期限は2段階あります。これは1段階目の期限です。"
+            },
+            {
+                "questionNumber": 13,
+                "question": "（練習問題）紙マニフェストの運用において、最終処分が完了したことを示す控え（E票）は、交付日から何日以内に排出事業者に返送されなければならないか。",
+                "answerOptions": [
+                    {"text": "180日以内", "rationale": "廃棄物が最終的に処分されたことの確認（E票）は、180日以内と定められています。", "isCorrect": true},
+                    {"text": "30日以内", "rationale": "30日では最終処分まで完了しない可能性があります。", "isCorrect": false},
+                    {"text": "90日以内", "rationale": "90日以内は、運搬（B2票）および中間処理（D票）の返送期限です。", "isCorrect": false},
+                    {"text": "365日以内", "rationale": "1年は長すぎます。法律上の期限は180日です。", "isCorrect": false}
+                ],
+                "hint": "マニフェストの返送期限は2段階あります。これは2段階目（最終）の期限です。"
+            },
+            {
+                "questionNumber": 14,
+                "question": "（練習問題）定められた期限までにマニフェストの写しが返送されない場合、排出事業者が行うべき対応として、正しいものはどれか。",
+                "answerOptions": [
+                    {"text": "処理の状況を確認し、必要な措置を講じた上で、都道府県に「措置内容報告書」を提出する。", "rationale": "マニフェストが返ってこない＝適正処理が確認できないため、排出事業者は状況確認と行政への報告義務を負います。", "isCorrect": true},
+                    {"text": "直ちに新しいマニフェストを再発行し、処理業者に送付する。", "rationale": "状況を確認せず再発行しても問題の解決になりません。", "isCorrect": false},
+                    {"text": "処理業者からの連絡を待つ。", "rationale": "排出事業者には、自ら状況を確認し行動する義務があります。", "isCorrect": false},
+                    {"text": "5年間の保存義務が免除される。", "rationale": "返送されない場合は、むしろ状況確認と報告という別の義務が発生します。", "isCorrect": false}
+                ],
+                "hint": "伝票が返ってこない（＝処理が確認できない）場合、排出事業者は行動を起こす必要があります。"
+            },
+            {
+                "questionNumber": 15,
+                "question": "（練習問題）電子マニフェストの使用が義務付けられる事業者の条件として、正しいものはどれか。（PCB廃棄物を除く）",
+                "answerOptions": [
+                    {"text": "前々年度の特別管理産業廃棄物の発生量が50トン以上の事業者", "rationale": "特に管理が必要な廃棄物を一定量以上排出する事業者には、より確実な電子マニフェストの使用が義務付けられています。", "isCorrect": true},
+                    {"text": "前年度の産業廃棄物（すべて）の発生量が50トン以上の事業者", "rationale": "義務化の対象は「産業廃棄物（すべて）」ではなく、「特別管理産業廃棄物」です。", "isCorrect": false},
+                    {"text": "前々年度の特別管理産業廃棄物の発生量が10トン以上の事業者", "rationale": "義務化の基準となる発生量は「50トン」です。", "isCorrect": false},
+                    {"text": "すべての建設業者", "rationale": "建設業者であっても、上記の排出量基準に達しない場合は義務化の対象ではありません。", "isCorrect": false}
+                ],
+                "hint": "「いつの」「何の」排出量が「何トン」以上か、がポイントです。"
+            },
+            {
+                "questionNumber": 16,
+                "question": "（練習問題）発生した産業廃棄物を事業場の外において保管する場合、いつまでに都道府県知事に届け出る必要があるか。",
+                "answerOptions": [
+                    {"text": "保管をした日から14日以内", "rationale": "演習問題（Page 3）の解説にある通り、事業場外での保管は14日以内の届出が必要です。", "isCorrect": true},
+                    {"text": "保管をした日から30日以内", "rationale": "30日以内は、演習問題（Page 3）の誤った選択肢です。", "isCorrect": false},
+                    {"text": "保管を開始する14日前まで", "rationale": "「事前」ではなく「事後」の届出が定められています。", "isCorrect": false},
+                    {"text": "届出は不要である", "rationale": "事業場外での保管は、生活環境への影響を考慮し、行政が把握するために届出が必要です。", "isCorrect": false}
+                ],
+                "hint": "演習問題（Page 3）で問われた期限です。"
+            },
+            {
+                "questionNumber": 17,
+                "question": "（練習問題）廃棄物の不法投棄や野焼きを行った場合の罰則（法人）として、最も重いものはどれか。",
+                "answerOptions": [
+                    {"text": "3億円以下の罰金", "rationale": "不法投棄や無許可営業など、最も重い違反行為には、法人に対して最大3億円という非常に高額な罰金が科せられます。", "isCorrect": true},
+                    {"text": "1,000万円以下の罰金", "rationale": "これは個人に対する罰金（または懲役との併科）の上限です。", "isCorrect": false},
+                    {"text": "100万円以下の罰金", "rationale": "これはマニフェスト関連の違反（不交付など）に対する罰則です。", "isCorrect": false},
+                    {"text": "5年以下の懲役", "rationale": "これは個人に対する罰則（懲役刑）です。法人には懲役刑は科せられません。", "isCorrect": false}
+                ],
+                "hint": "最も重い違反行為に対する「法人」への罰則です。"
+            },
+            {
+                "questionNumber": 18,
+                "question": "（練習問題）マニフェストの不交付、虚偽記載、または不保管（保存義務違反）に対する罰則はどれか。",
+                "answerOptions": [
+                    {"text": "1年以下の懲役又は100万円以下の罰金", "rationale": "マニフェストという事務的な手続きの違反は、不法投棄などに比べると罰則は軽いですが、懲役刑もあり得る重いものです。", "isCorrect": true},
+                    {"text": "5年以下の懲役若しくは1,000万円以下の罰金", "rationale": "これは不法投棄や無許可営業、無許可業者への委託など、より重い違反に対する罰則です。", "isCorrect": false},
+                    {"text": "3億円以下の罰金", "rationale": "これは法人に対する不法投棄などの罰則です。", "isCorrect": false},
+                    {"text": "罰則はなく、行政指導のみ", "rationale": "マニフェストの不交付などは明確な法律違反であり、罰則が定められています。", "isCorrect": false}
+                ],
+                "hint": "不法投棄よりは軽いが、法律で定められた義務違反です。"
+            },
+            {
+                "questionNumber": 19,
+                "question": "（練習問題）無許可の業者であることを知りながら、産業廃棄物の処理を委託した場合の罰則はどれか。",
+                "answerOptions": [
+                    {"text": "5年以下の懲役若しくは1,000万円以下の罰金", "rationale": "無許可業者への委託は、不法投棄を助長する行為とみなされ、不法投棄とほぼ同等の重い罰則が科せられます。", "isCorrect": true},
+                    {"text": "1年以下の懲役又は100万円以下の罰金", "rationale": "これはマニフェスト関連の違反に対する罰則です。", "isCorrect": false},
+                    {"text": "委託した業者のみが罰せられ、排出事業者に罰則はない。", "rationale": "排出事業者には、委託先が許可を持っているかを確認する義務があり、違反すれば罰せられます。", "isCorrect": false},
+                    {"text": "3億円以下の罰金", "rationale": "これは法人に対する不法投棄などの罰則ですが、無許可委託の罰則は「5年以下～1,000万円以下」です。", "isCorrect": false}
+                ],
+                "hint": "不法投棄に加担した（または原因を作った）場合の罰則と考えられます。"
+            },
+            {
+                "questionNumber": 20,
+                "question": "（練習問題）違反行為を行った個人だけでなく、その者が属する法人にも罰金が科せられる規定を何と呼ぶか。",
+                "answerOptions": [
+                    {"text": "両罰規定", "rationale": "行為者（個人）と、その事業主（法人）の「両方」を罰する規定です。", "isCorrect": true},
+                    {"text": "排出事業者責任", "rationale": "これは廃棄物を排出した事業者が負う責任の原則であり、罰則の規定名ではありません。", "isCorrect": false},
+                    {"text": "委託基準違反", "rationale": "これは違反行為の名称であり、罰則の規定名ではありません。", "isCorrect": false},
+                    {"text": "措置命令", "rationale": "これは行政が違反者に対して行う命令であり、罰則の規定名ではありません。", "isCorrect": false}
+                ],
+                "hint": "個人と法人の「両方」が罰せられる、という点に着目してください。"
+            },
+            {
+                "questionNumber": 21,
+                "question": "（練習問題）【穴埋め】産業廃棄物以外の廃棄物を [ ] という。",
+                "answerOptions": [
+                    {"text": "一般廃棄物", "rationale": "法律上の大きな分類として、産業廃棄物と一般廃棄物に分けられます。", "isCorrect": true},
+                    {"text": "事業系廃棄物", "rationale": "事業系廃棄物には「産業廃棄物」と「事業系一般廃棄物」があり、一般廃棄物と同義ではありません。", "isCorrect": false},
+                    {"text": "家庭系廃棄物", "rationale": "これは一般廃棄物の一部であり、すべてではありません。", "isCorrect": false},
+                    {"text": "再生資源", "rationale": "再生資源は有価物や建設発生土などを指し、廃棄物とは区別されます。", "isCorrect": false}
+                ],
+                "hint": "廃棄物の二大分類の一つです。"
+            },
+            {
+                "questionNumber": 22,
+                "question": "（練習問題）【穴埋め】PCB（ポリ塩化ビフェニル）が染み込んだ紙くずや木くずは [ ] に分類される。",
+                "answerOptions": [
+                    {"text": "特別管理産業廃棄物", "rationale": "PCBは毒性が強く、それが付着した産業廃棄物（紙くず、木くずなど）は、特別管理が必要となります。", "isCorrect": true},
+                    {"text": "産業廃棄物", "rationale": "産業廃棄物ではありますが、PCB汚染により、さらに厳しい管理区分である「特別管理」産業廃棄物となります。", "isCorrect": false},
+                    {"text": "特別管理一般廃棄物", "rationale": "PCBが染み込んだものが「産業廃棄物」由来（例：建設工事）であれば、特別管理「産業」廃棄物です。", "isCorrect": false},
+                    {"text": "一般廃棄物", "rationale": "PCB汚染物は危険性が高いため、一般廃棄物として扱うことはできません。", "isCorrect": false}
+                ],
+                "hint": "PCBは特に毒性が強い物質として扱われます。"
+            },
+            {
+                "questionNumber": 23,
+                "question": "（練習問題）【穴埋め】事務所から出る通常の紙くず（コピー用紙など）は、[ ] に分類される。",
+                "answerOptions": [
+                    {"text": "事業系一般廃棄物", "rationale": "事業活動から出ていますが、建設工事に伴うものではないため「産業廃棄物」には該当せず、「一般廃棄物」（事業系）となります。", "isCorrect": true},
+                    {"text": "産業廃棄物", "rationale": "紙くずが産業廃棄物となるのは、建設業や出版業など特定の業種・工程に限られます。", "isCorrect": false},
+                    {"text": "家庭系廃棄物", "rationale": "事務所から出ているため、家庭系ではありません。", "isCorrect": false},
+                    {"text": "廃棄物ではない", "rationale": "不要物であり、有償で売却できなければ廃棄物に該当します。", "isCorrect": false}
+                ],
+                "hint": "事業活動から出ても、産業廃棄物に指定されていないものです。"
+            },
+            {
+                "questionNumber": 24,
+                "question": "（練習問題）【穴埋め】建設工事においては、[ ] が排出事業者としての責任を負う。",
+                "answerOptions": [
+                    {"text": "元請業者", "rationale": "法律により、建設工事の排出事業者は元請業者と定められています。", "isCorrect": true},
+                    {"text": "下請業者", "rationale": "実際に作業をしたのが下請業者でも、法律上の責任は元請業者が負います。", "isCorrect": false},
+                    {"text": "発注者", "rationale": "発注者は工事を依頼した側であり、排出事業者ではありません。", "isCorrect": false},
+                    {"text": "設計監理者", "rationale": "設計監理者は工事の管理を行いますが、廃棄物処理の責任は負いません。", "isCorrect": false}
+                ],
+                "hint": "工事全体を請け負った会社が責任を持ちます。"
+            },
+            {
+                "questionNumber": 25,
+                "question": "（練習問題）【穴埋め】排出事業者が交付する産業廃棄物管理票のことを、通称 [ ] と呼ぶ。",
+                "answerOptions": [
+                    {"text": "マニフェスト", "rationale": "産業廃棄物管理票は、一般的に「マニフェスト」という呼称で広く知られています。", "isCorrect": true},
+                    {"text": "委託契約書", "rationale": "委託契約書は、処理を「依頼」するための契約書類であり、日々の廃棄物の流れを管理するマニフェストとは別です。", "isCorrect": false},
+                    {"text": "許可証", "rationale": "許可証は、処理業者が行政から受ける「営業許可」の証明書です。", "isCorrect": false},
+                    {"text": "措置内容報告書", "rationale": "これはマニフェストが返送されない等の異常時に、行政に報告する書類です。", "isCorrect": false}
+                ],
+                "hint": "カタカナの呼称が一般的です。"
+            },
+            {
+                "questionNumber": 26,
+                "question": "（練習問題）【穴埋め】マニフェストのE票は、[ ] が完了したことを示す控えである。",
+                "answerOptions": [
+                    {"text": "最終処分", "rationale": "E票は、廃棄物が埋め立てやリサイクルなど、これ以上処理されない「最終」段階に達したことを証明します。", "isCorrect": true},
+                    {"text": "収集運搬", "rationale": "収集運搬の完了はB2票で確認します。", "isCorrect": false},
+                    {"text": "中間処理", "rationale": "中間処理（焼却、破砕など）の完了はD票で確認します。", "isCorrect": false},
+                    {"text": "委託契約", "rationale": "契約はマニフェスト交付前の段階で行われるものです。", "isCorrect": false}
+                ],
+                "hint": "マニフェストの流れの「最後」に確認するものです。"
+            },
+            {
+                "questionNumber": 27,
+                "question": "（練習問題）【穴埋め】電子マニフェストは、[ ] という情報処理センターを通じて情報を管理する仕組みである。",
+                "answerOptions": [
+                    {"text": "JWNET", "rationale": "電子マニフェストの運営は、日本産業廃棄物処理振興センター（JWNET）が行っています。", "isCorrect": true},
+                    {"text": "E-WASTE", "rationale": "これは一般的な用語であり、特定のシステム名ではありません。", "isCorrect": false},
+                    {"text": "WDS", "rationale": "これは廃棄物データシート（Waste Data Sheet）の略で、マニフェストシステムとは異なります。", "isCorrect": false},
+                    {"text": "環境省", "rationale": "環境省は法律を所管する省庁ですが、電子マニフェストシステムの名称ではありません。", "isCorrect": false}
+                ],
+                "hint": "資料（Page 6）にも記載されている、アルファベットの略称です。"
+            },
+            {
+                "questionNumber": 28,
+                "question": "（練習問題）【穴埋め】無許可業者への処理委託（委託基準違反）を行った場合、[ ] 以下の懲役若しくは1,000万円以下の罰金が科せられる。",
+                "answerOptions": [
+                    {"text": "5年", "rationale": "無許可業者への委託は、不法投棄と同等の重い罰則（5年以下の懲役または1,000万円以下の罰金）が設定されています。", "isCorrect": true},
+                    {"text": "1年", "rationale": "1年以下の懲役は、マニフェスト不交付などの罰則です。", "isCorrect": false},
+                    {"text": "3年", "rationale": "法律で定められているのは5年です。", "isCorrect": false},
+                    {"text": "10年", "rationale": "10年では重すぎます。法律上の上限は5年です。", "isCorrect": false}
+                ],
+                "hint": "不法投棄と同じレベルの重い罰則です。"
+            },
+            {
+                "questionNumber": 29,
+                "question": "（練習問題）【穴埋め】元請業者が自ら産業廃棄物を自社の処理施設へ運搬する場合、産業廃棄物収集運搬業の許可は [ ]。",
+                "answerOptions": [
+                    {"text": "必要ない", "rationale": "自らの廃棄物を自ら運搬（自社運搬）する場合、「業」として他人の廃棄物を運搬するわけではないため、収集運搬業の許可は不要です。", "isCorrect": true},
+                    {"text": "必要である", "rationale": "許可が必要なのは、他人の廃棄物の運搬を「業」として（＝お金をもらって）行う場合です。", "isCorrect": false},
+                    {"text": "距離によって必要である", "rationale": "自社運搬であれば、距離に関わらず許可は不要です。", "isCorrect": false},
+                    {"text": "量によって必要である", "rationale": "自社運搬であれば、量に関わらず許可は不要です。", "isCorrect": false}
+                ],
+                "hint": "「業として」行うかどうかがポイントです。"
+            },
+            {
+                "questionNumber": 30,
+                "question": "（練習問題）【穴埋め】灯油類や揮発油類などの引火しやすい廃油は、[ ] に分類される。",
+                "answerOptions": [
+                    {"text": "特別管理産業廃棄物", "rationale": "廃油（産業廃棄物）のうち、引火性などの危険性を持つものは「特別管理」の対象となります。", "isCorrect": true},
+                    {"text": "産業廃棄物", "rationale": "産業廃棄物ですが、危険性があるため、より厳しい「特別管理」の区分になります。", "isCorrect": false},
+                    {"text": "特別管理一般廃棄物", "rationale": "廃油は事業活動から生じるため、「一般廃棄物」ではありません。", "isCorrect": false},
+                    {"text": "一般廃棄物", "rationale": "廃油は産業廃棄物に分類されます。", "isCorrect": false}
+                ],
+                "hint": "通常の廃油よりも危険性が高い場合の分類です。"
+            }
+        ];
+
+        // 問題をHTMLにレンダリング
+        const questionsContainer = document.getElementById('practice-questions');
+        practiceQuestions.forEach((q, index) => {
+            const qIndex = index + 1;
+            
+            // 正解の選択肢と解説を見つける
+            const correctAnswer = q.answerOptions.find(opt => opt.isCorrect);
+            
+            // 選択肢のHTMLを生成 (修正箇所: 正解でも太字にしない)
+            const optionsHtml = q.answerOptions.map((opt, optIndex) => `
+                <li class="p-3 rounded-lg">
+                    ${String.fromCharCode(9312 + optIndex)} ${opt.text}
+                </li>
+            `).join('');
+
+            // 問題全体のHTML
+            const questionHtml = `
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-lg font-bold mb-4">
+                        <span class="bg-blue-600 text-white rounded-full px-3 py-1 mr-2 text-sm">${q.questionNumber}</span>
+                        ${q.question}
+                    </h2>
+                    
+                    <ul class="space-y-2 mb-4">
+                        ${optionsHtml}
+                    </ul>
+                    
+                    <button 
+                        id="btn-${qIndex}"
+                        onclick="toggleDetails(${qIndex})"
+                        class="bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors">
+                        解答・解説を表示
+                    </button>
+                    
+                    <div id="details-${qIndex}" class="details-content mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <h3 class="font-bold text-blue-700">正解: ${correctAnswer.text}</h3>
+                        <p class="mt-2 text-gray-600">${correctAnswer.rationale}</p>
+                    </div>
+                </div>
+            `;
+            questionsContainer.innerHTML += questionHtml;
+        });
+
+        // 解答・解説の表示/非表示を切り替える関数
+        function toggleDetails(questionIndex) {
+            const details = document.getElementById(`details-${questionIndex}`);
+            const button = document.getElementById(`btn-${questionIndex}`);
+            
+            if (details.style.display === 'block') {
+                details.style.display = 'none';
+                button.textContent = '解答・解説を表示';
+            } else {
+                details.style.display = 'block';
+                button.textContent = '解答・解説を隠す';
+            }
+        }
+    </script>
+
+</body>
+</html>
+
